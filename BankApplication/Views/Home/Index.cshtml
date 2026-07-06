@@ -1,0 +1,20 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+@{
+ViewData["Title"] = "Home";
+}
+
+<div style="display:flex; justify-content:center; align-items:center; height:70vh;">
+    <div style="text-align:center; max-width:400px; width:100%;">
+        <h1 style="font-weight:700; font-size:2rem; margin-bottom:0.5rem;">OneBank</h1>
+        <a asp-area="Identity" asp-page="/Account/Login"
+           style="display:block; width:100%; padding:0.75rem; background:#222; color:#fff; border-radius:6px; text-decoration:none; margin-bottom:0.75rem;">
+            Login
+        </a>
+        <a asp-area="Identity" asp-page="/Account/Register"
+           style="display:block; width:100%; padding:0.75rem; background:#fff; color:#222; border-radius:6px; text-decoration:none; border:1px solid #ddd;">
+            Create an account
+        </a>
+    </div>
+</div>

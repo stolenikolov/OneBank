@@ -1,0 +1,63 @@
+﻿@model IEnumerable<BankApplication.Models.Loan>
+
+@{
+    ViewData["Title"] = "Loan Applications";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true"/>
+}
+
+<div class="admin-wrapper">
+    <div class="admin-header">
+        <h2>Loan Applications</h2>
+        <p>Approve or reject loan requests</p>
+    </div>
+
+    <a asp-action="Index" class="btn-dark" style="display:inline-block; margin-bottom:2rem;">← Back to Users</a>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>User ID</th>
+                <th>Amount</th>
+                <th>Interest Rate</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.UserId</td>
+                    <td>@item.Amount.ToString("C")</td>
+                    <td>@item.InterestRate%</td>
+                    <td>@item.StartDate.ToString("MMM dd, yyyy")</td>
+                    <td>@item.EndDate.ToString("MMM dd, yyyy")</td>
+                    <td>
+                        @if (item.IsApproved)
+                        {
+                            <span class="badge-approved">Approved</span>
+                        }
+                        else
+                        {
+                            <span class="badge-pending">Pending</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!item.IsApproved)
+                        {
+                            <form asp-action="ApproveLoan" method="post" style="display:inline;">
+                                <input type="hidden" name="id" value="@item.LoanId"/>
+                                <button type="submit" class="btn-dark">Approve</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

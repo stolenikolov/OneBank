@@ -1,0 +1,43 @@
+@model IEnumerable<BankApplication.Models.User>
+
+@{
+    ViewData["Title"] = "Admin Panel";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true"/>
+}
+
+<div class="admin-wrapper">
+    <div class="admin-header">
+        <h2>Admin Panel</h2>
+        <p>Manage users and loans</p>
+    </div>
+
+    <div class="admin-actions">
+        <a asp-action="Loans" class="btn-dark">View Loan Applications</a>
+    </div>
+
+    <h4 style="font-weight:600; margin-bottom:1rem;">All Users</h4>
+    <table class="admin-table">
+        <thead>
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FirstName</td>
+                <td>@item.LastName</td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

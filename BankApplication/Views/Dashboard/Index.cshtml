@@ -1,0 +1,123 @@
+@model IEnumerable<BankApplication.Models.BankAccount>
+@using BankApplication.Models
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true"/>
+}
+
+<div class="dashboard-wrapper">
+    <h2 style="font-weight:700; margin-bottom:0.25rem;">Welcome back!</h2>
+    <p class="label" style="margin-bottom:2rem;">Here's your account overview</p>
+
+    <div class="dashboard-grid">
+
+        <!-- LEVO -->
+        <div class="dashboard-left">
+            @foreach (var item in Model)
+            {
+                <div class="panel">
+                    <p class="label">Account Number</p>
+                    <p style="font-weight:600; margin-bottom:1rem;">@item.AccountNumber</p>
+
+                    <p class="label">Balance</p>
+                    <h3 class="balance">@item.Balance.ToString("C")</h3>
+
+                    <p class="label">Opened</p>
+                    <p style="margin-bottom:1.5rem;">@item.CreatedAt.ToString("MMM dd, yyyy")</p>
+
+                    <hr class="panel-divider"/>
+
+                    <!-- KARTICKA -->
+                    <p class="section-title">My Card</p>
+                    @foreach (var card in item.Cards)
+                    {
+                        <div class="bank-card">
+                            <p class="bank-card-label">Card Number</p>
+                            <p class="bank-card-number">@card.CardNumber</p>
+                            <div class="bank-card-footer">
+                                <div>
+                                    <p class="bank-card-label">Expires</p>
+                                    <p>@card.ExpiryDate.ToString("MM/yy")</p>
+                                </div>
+                                <div>
+                                    <p class="bank-card-label">CVV</p>
+                                    <p>@card.CVV</p>
+                                </div>
+                                <div>
+                                    <p class="bank-card-label">Status</p>
+                                    <p class="@(card.IsActive ? "status-active" : "status-inactive")">
+                                        @(card.IsActive ? "Active" : "Inactive")
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <hr class="panel-divider"/>
+
+                    <p class="section-title">Add Money</p>
+                    <form asp-action="Deposit" method="post" class="form-row">
+                        <input type="hidden" name="id" value="@item.Id"/>
+                        <input type="number" name="amount" placeholder="Amount" min="1" step="0.01" class="input-flex"/>
+                        <button type="submit" class="btn-dark">Deposit</button>
+                    </form>
+
+                    <hr class="panel-divider"/>
+
+                    <p class="section-title">Withdraw Money</p>
+                    <form asp-action="Withdraw" method="post" class="form-row">
+                        <input type="hidden" name="id" value="@item.Id"/>
+                        <input type="number" name="amount" placeholder="Amount" min="1" step="0.01" class="input-flex"/>
+                        <button type="submit" class="btn-dark">Withdraw</button>
+                    </form>
+
+                    <hr class="panel-divider"/>
+
+                    <p class="section-title">Send Money</p>
+                    <form asp-action="Transfer" method="post" class="form-col">
+                        <input type="hidden" name="id" value="@item.Id"/>
+                        <input type="text" name="receiverAccount" placeholder="Receiver Account Number" class="input"/>
+                        <input type="number" name="amount" placeholder="Amount" min="1" step="0.01" class="input"/>
+                        <button type="submit" class="btn-dark">Send Money</button>
+                    </form>
+
+                    <hr class="panel-divider"/>
+
+                    <a asp-action="Loan" asp-route-id="@item.Id" class="btn-outline">Apply for Loan</a>
+                </div>
+            }
+        </div>
+
+        <!-- DESNO -->
+        @foreach (var item in Model)
+        {
+            <div class="dashboard-right">
+                <div class="panel">
+                    <h4 style="font-weight:700; margin-bottom:1.5rem;">Past Transactions</h4>
+
+                    @if (!item.Transactions.Any())
+                    {
+                        <p class="no-data">No transactions yet.</p>
+                    }
+                    else
+                    {
+                        @foreach (var t in item.Transactions.OrderByDescending(t => t.CreatedAt))
+                        {
+                            <div class="transaction-row">
+                                <p class="transaction-date">@t.CreatedAt.ToString("MMM dd, yyyy")</p>
+                                <p class="@(t.Type == '+' ? "amount-plus" : "amount-minus")">
+                                    @(t.Type == '+' ? "+" : "-")@t.Amount.ToString("C")
+                                </p>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        }
+
+    </div>
+</div>

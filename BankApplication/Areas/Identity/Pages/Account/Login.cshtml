@@ -1,0 +1,23 @@
+﻿@page
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model Microsoft.AspNetCore.Identity.UI.V4.Pages.Account.Internal.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true"/>
+}
+
+<div class="auth-wrapper">
+    <div class="auth-box">
+        <h2>Login</h2>
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="auth-error"></div>
+            <input asp-for="Input.Email" placeholder="Email" class="auth-input"/>
+            <input asp-for="Input.Password" placeholder="Password" class="auth-input"/>
+            <button type="submit" class="auth-btn">Login</button>
+        </form>
+        <p class="auth-footer">No account? <a asp-area="Identity" asp-page="/Account/Register">Register</a></p>
+    </div>
+</div>
